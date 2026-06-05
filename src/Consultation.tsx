@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft, Calendar, Mail, User, Phone, MessageSquare } from 'lucide-react';
 import royalWeddingImg from './assets/royal_wedding.png'; 
 

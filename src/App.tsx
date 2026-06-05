@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Packages from './Packages';
 import Consultation from './Consultation';
 import { Gem, Gift, Briefcase, Music, Sparkles, Camera } from 'lucide-react';
@@ -7,7 +7,6 @@ import birthdayBashImg from './assets/birthday_bash.png';
 import corporateGalaImg from './assets/corporate_gala.png';
 import anniversaryImg from './assets/anniversary.png';
 import themeDecorImg from './assets/theme_decor.png';
-import heroBgImg from './assets/hero_bg.png';
 import minimalWaveBgImg from './assets/minimal_wave_bg.png';
 import abstractBgImg from './assets/abstract_luxury_bg.png';
 import logoImg from './assets/logo.png';

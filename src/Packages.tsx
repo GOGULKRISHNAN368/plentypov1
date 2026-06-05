@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowLeft } from 'lucide-react';
 
 export default function Packages({ onNavigate }: { onNavigate: (page: 'home' | 'packages') => void }) {
