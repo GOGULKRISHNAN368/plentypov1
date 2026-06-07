@@ -1,23 +1,23 @@
 import { ArrowLeft, Calendar, Mail, User, Phone, MessageSquare } from 'lucide-react';
-import royalWeddingImg from './assets/royal_wedding.png'; 
+const beautyContestImg = '/beautycontest.jpg';
 
 export default function Consultation({ onNavigate }: { onNavigate: (page: 'home' | 'packages' | 'consultation') => void }) {
   return (
     <div className="pp-page pp-split-page">
-      <div className="pp-split-left" style={{ backgroundImage: `url(${royalWeddingImg})` }}>
+      <div className="pp-split-left" style={{ backgroundImage: `url(${beautyContestImg})` }}>
         <div className="pp-split-overlay"></div>
-        <button 
-          onClick={() => onNavigate('home')} 
+        <button
+          onClick={() => onNavigate('home')}
           className="pp-split-back-btn"
         >
           <ArrowLeft size={16} /> Back to Home
         </button>
-        
+
         <div className="pp-split-content">
           <div className="pp-split-logo">PLENTY POV</div>
           <div>
             <h1 className="pp-split-title">
-              Your Vision.<br/><span className="pp-gold-text">Our Masterpiece.</span>
+              Your Vision.<br /><span className="pp-gold-text">Our Masterpiece.</span>
             </h1>
             <p className="pp-split-desc">
               We orchestrate moments of breathtaking elegance. Connect with our expert planners to begin your journey.
@@ -30,7 +30,7 @@ export default function Consultation({ onNavigate }: { onNavigate: (page: 'home'
         <div className="pp-consult-form-wrap">
           <h2 className="pp-section-title pp-split-form-title">Book a <span className="pp-gold-text">Consultation</span></h2>
           <p className="pp-hero-sub pp-split-form-sub">Let's discuss your dream event over a virtual coffee.</p>
-          
+
           <form className="pp-form" onSubmit={(e) => e.preventDefault()}>
             <div className="pp-form-row">
               <div className="pp-form-group">
@@ -42,7 +42,7 @@ export default function Consultation({ onNavigate }: { onNavigate: (page: 'home'
                 <input type="tel" placeholder="+1 (555) 000-0000" />
               </div>
             </div>
-            
+
             <div className="pp-form-group">
               <label><Mail size={14} /> Email Address</label>
               <input type="email" placeholder="eleanor@example.com" required />
@@ -56,7 +56,7 @@ export default function Consultation({ onNavigate }: { onNavigate: (page: 'home'
               <div className="pp-form-group">
                 <label>Event Type</label>
                 <select>
-                  <option>Wedding Ceremony</option>
+                  <option>Beauty Contest</option>
                   <option>Corporate Gala</option>
                   <option>Private Birthday</option>
                   <option>Theme Decor Only</option>

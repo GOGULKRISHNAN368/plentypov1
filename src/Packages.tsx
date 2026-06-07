@@ -12,7 +12,7 @@ export default function Packages({ onNavigate }: { onNavigate: (page: 'home' | '
     {
       name: 'The Signature',
       price: 'Starting at $15,000',
-      desc: 'Our most sought-after package for weddings and corporate galas. Comprehensive and luxurious.',
+      desc: 'Our most sought-after package for beauty contests and corporate galas. Comprehensive and luxurious.',
       features: ['Full Venue Transformation', 'Premium Floral & Lighting', 'Custom Entertainment Lineup', 'Full-Day Event Coordination', 'Photography & Videography'],
       popular: true
     },

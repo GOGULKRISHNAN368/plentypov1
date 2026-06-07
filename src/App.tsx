@@ -1,18 +1,21 @@
 import { useState, useEffect, useRef } from 'react';
 import Packages from './Packages';
 import Consultation from './Consultation';
-import { Gem, Gift, Briefcase, Music, Sparkles, Camera } from 'lucide-react';
-import royalWeddingImg from './assets/royal_wedding.png';
+import { Gem, Gift, Briefcase, Music, Sparkles, Camera, Crown } from 'lucide-react';
 import birthdayBashImg from './assets/birthday_bash.png';
-import corporateGalaImg from './assets/corporate_gala.png';
+
 import anniversaryImg from './assets/anniversary.png';
-import themeDecorImg from './assets/theme_decor.png';
+
 import minimalWaveBgImg from './assets/minimal_wave_bg.png';
 import abstractBgImg from './assets/abstract_luxury_bg.png';
 import logoImg from './assets/logo.png';
 
+const beautyContestImg = '/beautycontest.jpg';
+const corporateGalaImg = '/coperate gola.jpg';
+const themeDecorImg = '/themedeco.jpg';
+
 const TESTIMONIALS = [
-  { quote: "Plenty POV turned our wedding into a fairytale. Every detail was flawless — the décor, the timing, the ambiance. Our guests still talk about it to this day.", author: "Priya & Arjun, Wedding 2024" },
+  { quote: "Plenty POV turned our beauty contest into a fairytale. Every detail was flawless — the décor, the timing, the ambiance. Our guests still talk about it to this day.", author: "Priya M., Beauty Contest 2024" },
   { quote: "The corporate gala they organized was beyond our expectations. The lighting, stage setup, and flawless execution made our brand shine.", author: "Rajesh K., Tech Summit 2025" },
   { quote: "I've never seen a birthday party with so much vibrant energy and luxury. They handled everything perfectly, letting us just enjoy the moment.", author: "Sneha M., 30th Birthday Bash" },
   { quote: "Our anniversary dinner was intimate, romantic, and breathtaking. The floral arrangements and fairy lights created an unforgettable night.", author: "Vikram & Anjali, 10th Anniversary" },
@@ -45,7 +48,7 @@ export default function App() {
   if (currentPage === 'packages') {
     return <Packages onNavigate={setCurrentPage} />;
   }
-  
+
   if (currentPage === 'consultation') {
     return <Consultation onNavigate={setCurrentPage} />;
   }
@@ -130,7 +133,7 @@ export default function App() {
 
           <div className="pp-service-grid" ref={servicesRef} style={{ position: 'relative', zIndex: 1 }}>
             {[
-              { num: '01', icon: <Gem size={36} strokeWidth={1} />, name: 'Wedding Ceremonies', desc: 'Bespoke weddings crafted with love, elegance, and every detail perfected for your forever moment.' },
+              { num: '01', icon: <Crown size={36} strokeWidth={1} />, name: 'Beauty Contests', desc: 'Platforms celebrating true confidence, elegance, and empowering individuals on the grand stage.' },
               { num: '02', icon: <Gift size={36} strokeWidth={1} />, name: 'Birthday Galas', desc: 'From intimate gatherings to grand celebrations — every birthday deserves its own story.' },
               { num: '03', icon: <Briefcase size={36} strokeWidth={1} />, name: 'Corporate Events', desc: 'Conferences, launches, and galas executed with professional precision and luxurious flair.' },
               { num: '04', icon: <Music size={36} strokeWidth={1} />, name: 'Private Parties', desc: 'Exclusive private events tailored exactly to your vision, style, and occasion.' },
@@ -162,10 +165,10 @@ export default function App() {
         </div>
         <div className="pp-gallery-grid">
           <div className="pp-gallery-item tall group" style={{ position: 'relative', overflow: 'hidden' }}>
-            <img src={royalWeddingImg} alt="Royal Wedding" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.1)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'} />
+            <img src={beautyContestImg} alt="Beauty Contest" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.1)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'} />
             <div className="pp-gallery-overlay" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 60%)' }}>
               <div style={{ position: 'absolute', bottom: '24px', left: '24px', textAlign: 'left' }}>
-                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '20px', color: '#f5d27a', letterSpacing: '1px' }}>Royal Wedding</div>
+                <div style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: '20px', color: '#f5d27a', letterSpacing: '1px' }}>Beauty Contest</div>
                 <div style={{ fontSize: '11px', letterSpacing: '2px', color: '#aaa', textTransform: 'uppercase' }}>Chennai, 2024</div>
               </div>
             </div>
