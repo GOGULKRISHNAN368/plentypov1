@@ -58,7 +58,6 @@ export default function Consultation({ onNavigate }: { onNavigate: (page: 'home'
                 <select>
                   <option>Beauty Contest</option>
                   <option>Corporate Gala</option>
-                  <option>Private Birthday</option>
                   <option>Theme Decor Only</option>
                   <option>Other</option>
                 </select>

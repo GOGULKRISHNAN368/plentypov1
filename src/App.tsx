@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react';
 import Packages from './Packages';
 import Consultation from './Consultation';
+import UpcomingEvents from './UpcomingEvents';
 import { Gem, Gift, Briefcase, Music, Sparkles, Camera, Crown } from 'lucide-react';
-import birthdayBashImg from './assets/birthday_bash.png';
+
 
 import anniversaryImg from './assets/anniversary.png';
 
@@ -17,13 +18,17 @@ const themeDecorImg = '/themedeco.jpg';
 const TESTIMONIALS = [
   { quote: "Plenty POV turned our beauty contest into a fairytale. Every detail was flawless — the décor, the timing, the ambiance. Our guests still talk about it to this day.", author: "Priya M., Beauty Contest 2024" },
   { quote: "The corporate gala they organized was beyond our expectations. The lighting, stage setup, and flawless execution made our brand shine.", author: "Rajesh K., Tech Summit 2025" },
-  { quote: "I've never seen a birthday party with so much vibrant energy and luxury. They handled everything perfectly, letting us just enjoy the moment.", author: "Sneha M., 30th Birthday Bash" },
   { quote: "Our anniversary dinner was intimate, romantic, and breathtaking. The floral arrangements and fairy lights created an unforgettable night.", author: "Vikram & Anjali, 10th Anniversary" },
   { quote: "From the very first meeting to the final grand execution, their team showcased immense professionalism. Highly recommended for premium events.", author: "Aditya S., Corporate Launch" }
 ];
 
+const getTextImage = (text: string) => {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800"><rect width="100%" height="100%" fill="#0a0a0a"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="72" font-style="italic" fill="#e6c669" opacity="1">${text}</text></svg>`;
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+};
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<'home' | 'packages' | 'consultation'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'packages' | 'consultation' | 'upcoming'>('home');
   const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const servicesRef = useRef<HTMLDivElement>(null);
 
@@ -51,6 +56,10 @@ export default function App() {
 
   if (currentPage === 'consultation') {
     return <Consultation onNavigate={setCurrentPage} />;
+  }
+
+  if (currentPage === 'upcoming') {
+    return <UpcomingEvents onNavigate={setCurrentPage} />;
   }
 
   return (
@@ -91,7 +100,7 @@ export default function App() {
           <p className="pp-hero-sub">Event Managing &nbsp;|&nbsp; Party Organising &nbsp;|&nbsp; All Memorable</p>
           <div className="pp-hero-btns">
             <button className="pp-btn-primary" onClick={() => setCurrentPage('packages')}>Explore Packages</button>
-            <button className="pp-btn-outline" onClick={() => document.getElementById('gallery')?.scrollIntoView({ behavior: 'smooth' })}>View Portfolio</button>
+            <button className="pp-btn-outline" onClick={() => setCurrentPage('upcoming')}>Upcoming Event</button>
           </div>
         </div>
       </section>
@@ -99,8 +108,8 @@ export default function App() {
       <div className="pp-stats" id="stats" style={{ position: 'relative' }}>
         <div className="pp-stats-bg-layer" style={{ backgroundImage: `url(${minimalWaveBgImg})` }}></div>
         <div className="pp-stat" style={{ position: 'relative', zIndex: 1 }}>
-          <div className="pp-stat-num">500<span style={{ fontSize: '28px', color: '#c9a84c' }}>+</span></div>
-          <div className="pp-stat-label">Events Curated</div>
+          <div className="pp-stat-num">24<span style={{ fontSize: '28px', color: '#c9a84c' }}>/7</span></div>
+          <div className="pp-stat-label">Event Support</div>
         </div>
         <div className="pp-stat" style={{ position: 'relative', zIndex: 1 }}>
           <div className="pp-stat-num">12<span style={{ fontSize: '28px', color: '#c9a84c' }}>yr</span></div>
@@ -134,11 +143,10 @@ export default function App() {
           <div className="pp-service-grid" ref={servicesRef} style={{ position: 'relative', zIndex: 1 }}>
             {[
               { num: '01', icon: <Crown size={36} strokeWidth={1} />, name: 'Beauty Contests', desc: 'Platforms celebrating true confidence, elegance, and empowering individuals on the grand stage.' },
-              { num: '02', icon: <Gift size={36} strokeWidth={1} />, name: 'Birthday Galas', desc: 'From intimate gatherings to grand celebrations — every birthday deserves its own story.' },
-              { num: '03', icon: <Briefcase size={36} strokeWidth={1} />, name: 'Corporate Events', desc: 'Conferences, launches, and galas executed with professional precision and luxurious flair.' },
-              { num: '04', icon: <Music size={36} strokeWidth={1} />, name: 'Private Parties', desc: 'Exclusive private events tailored exactly to your vision, style, and occasion.' },
-              { num: '05', icon: <Sparkles size={36} strokeWidth={1} />, name: 'Theme Décor', desc: 'Transforming spaces into breathtaking environments that leave every guest in awe.' },
-              { num: '06', icon: <Camera size={36} strokeWidth={1} />, name: 'Full Production', desc: 'End-to-end production including photography, catering, sound, and live entertainment.' }
+              { num: '02', icon: <Briefcase size={36} strokeWidth={1} />, name: 'Corporate Events', desc: 'Conferences, launches, and galas executed with professional precision and luxurious flair.' },
+              { num: '03', icon: <Music size={36} strokeWidth={1} />, name: 'Private Parties', desc: 'Exclusive private events tailored exactly to your vision, style, and occasion.' },
+              { num: '04', icon: <Sparkles size={36} strokeWidth={1} />, name: 'Theme Décor', desc: 'Transforming spaces into breathtaking environments that leave every guest in awe.' },
+              { num: '05', icon: <Camera size={36} strokeWidth={1} />, name: 'Full Production', desc: 'End-to-end production including photography, catering, sound, and live entertainment.' }
             ].map((service) => (
               <div key={service.num} className="pp-service-card">
                 <span className="pp-service-num">{service.num}</span>
@@ -176,12 +184,6 @@ export default function App() {
               <div style={{ width: '80px', height: '80px', border: '0.5px solid #c9a84c', transform: 'rotate(45deg)' }}></div>
             </div>
             <span style={{ color: 'rgba(201,168,76,0.15)', fontSize: '64px', fontFamily: "'Cormorant Garamond', serif" }}>PP</span>
-          </div>
-          <div className="pp-gallery-item group" style={{ position: 'relative', overflow: 'hidden' }}>
-            <img src={birthdayBashImg} alt="Birthday Bash" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.1)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'} />
-            <div className="pp-gallery-overlay" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.3) 100%)', pointerEvents: 'none' }}>
-              <span style={{ position: 'absolute', bottom: '16px', left: '16px', fontSize: '12px', fontWeight: '600', letterSpacing: '2px', color: '#f5d27a', textTransform: 'uppercase' }}>Birthday Bash</span>
-            </div>
           </div>
           <div className="pp-gallery-item group" style={{ position: 'relative', overflow: 'hidden' }}>
             <img src={corporateGalaImg} alt="Corporate Gala" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', transition: 'transform 0.5s' }} onMouseOver={e => e.currentTarget.style.transform = 'scale(1.1)'} onMouseOut={e => e.currentTarget.style.transform = 'scale(1)'} />
@@ -276,22 +278,22 @@ export default function App() {
           </div>
 
           <div className="pp-about-pillars">
-            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url(${themeDecorImg})` }}>
+            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url("${getTextImage('Wander Crew')}")` }}>
               <div className="pp-pillar-overlay"></div>
               <h4 className="pp-pillar-title">Wander Crew</h4>
               <p className="pp-pillar-desc">Community-driven social exploration.</p>
             </div>
-            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url(${birthdayBashImg})` }}>
+            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url("${getTextImage('Ramp Walk')}")` }}>
               <div className="pp-pillar-overlay"></div>
               <h4 className="pp-pillar-title">Ramp Walk</h4>
               <p className="pp-pillar-desc">Fashion, music, and vibrant showcases.</p>
             </div>
-            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url(${corporateGalaImg})` }}>
+            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url("${getTextImage('Corporate')}")` }}>
               <div className="pp-pillar-overlay"></div>
               <h4 className="pp-pillar-title">Corporate</h4>
               <p className="pp-pillar-desc">Professional, impactful brand experiences.</p>
             </div>
-            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url(${anniversaryImg})` }}>
+            <div className="pp-pillar pp-pillar-img" style={{ backgroundImage: `url("${getTextImage('Beauty Contests')}")` }}>
               <div className="pp-pillar-overlay"></div>
               <h4 className="pp-pillar-title">Beauty Contests</h4>
               <p className="pp-pillar-desc">Platforms celebrating true confidence.</p>
