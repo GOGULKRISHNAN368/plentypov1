@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import Packages from './Packages';
 import Consultation from './Consultation';
 import UpcomingEvents from './UpcomingEvents';
-import { Gem, Gift, Briefcase, Music, Sparkles, Camera, Crown } from 'lucide-react';
+import { Briefcase, Music, Sparkles, Camera, Crown } from 'lucide-react';
 
 
 import anniversaryImg from './assets/anniversary.png';

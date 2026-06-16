@@ -12,7 +12,7 @@ const EVENTS = [
   { id: 4, name: 'Beauty Contests', date: 'January 15, 2027', location: 'Delhi', timeLeft: '3 Months Left' },
 ];
 
-export default function UpcomingEvents({ onNavigate }: { onNavigate: (page: string) => void }) {
+export default function UpcomingEvents({ onNavigate }: { onNavigate: (page: any) => void }) {
   return (
     <div className="pp-page" style={{ padding: '80px 40px', minHeight: '100vh', background: '#050505' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
